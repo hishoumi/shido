@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1b26">
+  <meta name="description" content="始動 shido: a minimal neo-Japanese workspace start page in Tokyo Night.">
+  <title>[ 始 動 : s h i d o ]</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-align="left" data-layout="horizontal">
+  <a href="#main-content" class="skip-link">Skip to workspace</a>
+
+  <div class="ascii-stage" id="ascii-stage" data-state="loading">
+    <canvas id="torii-art" class="ascii-canvas" role="img" aria-label="Sea Torii Sunset, halftone art in Tokyo Night colours"></canvas>
+    <div class="ascii-scrim" aria-hidden="true"></div>
+  </div>
+
+  <header class="topbar">
+    <button type="button" id="motion-toggle" class="util-btn" aria-pressed="false">pause</button>
+    <button type="button" id="settings-open" class="util-btn" aria-haspopup="dialog" aria-controls="settings-dialog">
+      settings <kbd aria-hidden="true">S</kbd>
+    </button>
+  </header>
+
+  <main id="main-content" class="workspace" tabindex="-1">
+    <section class="console" aria-label="Workspace console">
+      <div class="masthead">
+        <h1 id="page-title" class="title">[ 始 動 : s h i d o ]</h1>
+        <div class="clock-block" aria-label="Current date and time">
+          <time id="clock-time" class="clock-time">--:--</time>
+          <span id="clock-date" class="clock-date"></span>
+        </div>
+      </div>
+      <p id="page-subtitle" class="subtitle" hidden></p>
+
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-bar">
+          <label for="search-engine" class="sr-only">Search engine</label>
+          <select id="search-engine" class="search-engine" aria-label="Search engine">
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="github">GitHub</option>
+            <option value="kagi">Kagi</option>
+            <option value="youtube">YouTube</option>
+          </select>
+          <label for="search-input" class="sr-only">Search query</label>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Search Google..."
+            autocomplete="off"
+            aria-describedby="search-error">
+          <button type="submit" class="search-submit" aria-label="Search"><span aria-hidden="true">→</span></button>
+        </div>
+        <p id="search-error" class="field-error" role="alert" hidden></p>
+      </form>
+
+      <section class="dial-section" aria-labelledby="dial-heading">
+        <h2 id="dial-heading" class="sr-only">Quick links</h2>
+        <div id="dial-container" class="dial-container"></div>
+        <div id="dial-empty" class="empty-state" hidden>
+          <p class="empty-message">No links in this workspace yet.</p>
+          <div class="empty-actions">
+            <button type="button" id="empty-add-btn" class="btn-secondary">Add a link</button>
+            <button type="button" id="empty-restore-btn" class="btn-primary">Restore defaults</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <p class="kbd-hints"><kbd>/</kbd> search <span aria-hidden="true">·</span> <kbd>S</kbd> settings</p>
+    <p class="ascii-credit">
+      <a href="https://www.ascii-magic.com/ascii/sea-torii-sunset" target="_blank" rel="noopener noreferrer">sea torii sunset · ascii-magic</a>
+    </p>
+  </footer>
+
+  <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <h2 id="settings-title">Settings</h2>
+        <button type="button" id="settings-close" class="icon-close-btn" aria-label="Close settings">Close</button>
+      </div>
+
+      <div class="dialog-body">
+        <section class="settings-section" aria-labelledby="sec-display">
+          <h3 id="sec-display">display</h3>
+          <div class="field-grid">
+            <div class="field">
+              <label for="opt-title">Heading</label>
+              <input id="opt-title" type="text" maxlength="24" placeholder="[ 始 動 : s h i d o ]">
+            </div>
+            <div class="field">
+              <label for="opt-subtitle">Subtitle (optional)</label>
+              <input id="opt-subtitle" type="text" maxlength="48" placeholder="Leave blank to hide">
+            </div>
+            <div class="field field-full">
+              <label for="opt-font">Font</label>
+              <select id="opt-font">
+                <option value="default">Default (IBM Plex)</option>
+                <option value="space-mono">Space Mono</option>
+                <option value="courier-prime">Courier Prime</option>
+                <option value="geist-mono">Geist Mono</option>
+                <option value="pixelify-sans">Pixelify Sans (pixel)</option>
+                <option value="jetbrains-mono">JetBrains Mono</option>
+                <option value="fira-code">Fira Code</option>
+                <option value="dm-mono">DM Mono</option>
+                <option value="vt323">VT323 (pixel)</option>
+                <option value="red-hat-mono">Red Hat Mono</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label for="opt-engine">Default search engine</label>
+              <select id="opt-engine">
+                <option value="google">Google</option>
+                <option value="duckduckgo">DuckDuckGo</option>
+                <option value="github">GitHub</option>
+                <option value="kagi">Kagi</option>
+                <option value="youtube">YouTube</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="segmented-row">
+            <fieldset class="segmented-group">
+              <legend>Alignment</legend>
+              <div class="segmented-options">
+                <label class="seg-option"><input type="radio" name="opt-align" value="left"><span>Left</span></label>
+                <label class="seg-option"><input type="radio" name="opt-align" value="center"><span>Center</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="segmented-group">
+              <legend>Links layout</legend>
+              <div class="segmented-options">
+                <label class="seg-option"><input type="radio" name="opt-layout" value="horizontal"><span>Rows</span></label>
+                <label class="seg-option"><input type="radio" name="opt-layout" value="vertical"><span>Columns</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="check-label"><input type="checkbox" id="opt-24h"><span>24-hour clock</span></label>
+            <label class="check-label"><input type="checkbox" id="opt-seconds"><span>Show seconds</span></label>
+            <label class="check-label"><input type="checkbox" id="opt-favicons"><span>Link badges</span></label>
+            <label class="check-label"><input type="checkbox" id="opt-animate"><span>Animate backdrop</span></label>
+            <label class="check-label field-full"><input type="checkbox" id="opt-art"><span>Show backdrop (turn off for zero GPU use)</span></label>
+          </div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="sec-add-link">
+          <h3 id="sec-add-link">add link</h3>
+          <form id="add-link-form" class="add-link-form" novalidate>
+            <div class="add-link-fields">
+              <div class="field">
+                <label for="new-group">Group</label>
+                <input id="new-group" type="text" maxlength="18" placeholder="work" list="existing-groups" required>
+                <datalist id="existing-groups"></datalist>
+              </div>
+              <div class="field">
+                <label for="new-label">Label</label>
+                <input id="new-label" type="text" maxlength="24" placeholder="GitHub" required>
+              </div>
+              <div class="field field-url">
+                <label for="new-url">URL</label>
+                <input id="new-url" type="url" placeholder="https://github.com" required>
+              </div>
+            </div>
+            <p id="link-form-error" class="field-error" role="alert" hidden></p>
+            <div class="add-link-actions">
+              <button type="submit" class="btn-primary">Add link</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="settings-section" aria-labelledby="sec-manage-links">
+          <h3 id="sec-manage-links">manage links</h3>
+          <div id="manage-links-list" class="manage-links-list"></div>
+        </section>
+
+        <section class="settings-section" aria-labelledby="sec-backup">
+          <h3 id="sec-backup">backup &amp; reset</h3>
+          <div class="backup-actions">
+            <button type="button" id="export-btn" class="btn-secondary">Export JSON</button>
+            <label for="import-file" class="btn-secondary file-trigger">Import JSON</label>
+            <input id="import-file" type="file" accept="application/json,.json" class="sr-only">
+            <button type="button" id="reset-btn" class="btn-danger">Reset defaults</button>
+            <button type="button" id="reset-cancel-btn" class="btn-secondary" hidden>Cancel reset</button>
+          </div>
+          <p id="settings-status" class="status-msg" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

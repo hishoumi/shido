@@ -1,0 +1,7 @@
+{
+  "name": "shido-start",
+  "version": "2.0.0",
+  "description": "Minimalist neo-Japanese start page, Tokyo Night. No build step, no runtime dependencies.",
+  "private": true,
+  "license": "ISC"
+}
